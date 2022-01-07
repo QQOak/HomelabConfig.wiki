@@ -24,6 +24,43 @@ where 800000 is degrees * 1000, so 80 degrees in this case.
 
 ## Installation of Docker
 
+### Docker engine
+
+Use the reposistory method.  Details are available here: https://docs.docker.com/engine/install/ubuntu/
+
+1. Update the apt package index and install packages to allow apt to use a repository over HTTPS:
+```bash
+sudo apt install \
+    ca-certificates \
+    curl \
+    gnupg \
+    lsb-release
+```
+
+2. Add Docker’s official GPG key:
+```
+curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo gpg --dearmor -o /usr/share/keyrings/docker-archive-keyring.gpg
+```
+
+3. Set up the stable repository.
+```
+ echo \
+  "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/docker-archive-keyring.gpg] https://download.docker.com/linux/ubuntu \
+  $(lsb_release -cs) stable" | sudo tee /etc/apt/sources.list.d/docker.list > /dev/null
+```
+
+4. Install docker engine
+```
+ sudo apt-get update
+ sudo apt-get install docker-ce docker-ce-cli containerd.io
+```
+
+5. Verify that Docker Engine is installed correctly by running the hello-world image.
+```
+sudo docker run hello-world
+```
+
+
 ### Portainer
 
 ### Docker container repo
