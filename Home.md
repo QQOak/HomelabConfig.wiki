@@ -5,11 +5,16 @@ Welcome to the HomelabConfig wiki!
 Ubuntu server 21.10 64bit armhf chosen as the official RabbitMQ ARM docker image seems to need a 64bit host.
 
 ## Postinstallation
+
+### Update (obviously!)
 ```
 sudo apt get
 sudo apt update
 ```
-(obviously!)
+
+When i did this, it needed a restart as there was a newer kernel version available.
+
+### Hostname
 
 ## Enable control of the CPU/Case & POE+ Hat fan
 Ubuntu doesn't control the official Raspberry Pi fan, or the POE+ Hat fan as part of the standard installation.
@@ -36,6 +41,7 @@ sudo apt install \
     gnupg \
     lsb-release
 ```
+(all of these seemed to be already installed when i ran the update)
 
 2. Add Docker’s official GPG key:
 ```
@@ -62,6 +68,19 @@ sudo docker run hello-world
 
 
 ### Portainer
+
+```
+sudo docker volume create portainer.data
+
+sudo docker run -d -p 8000:8000 -p 9443:9443 --name portainer \
+    --restart=always \
+    -v /var/run/docker.sock:/var/run/docker.sock \
+    -v portainer.data:/data \
+    cr.portainer.io/portainer/portainer-ce
+```
+
+SSL Certificate
+
 
 ### Docker container repo
 
