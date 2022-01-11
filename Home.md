@@ -86,5 +86,5 @@ SSL Certificate
 
 ### RabbitMQ
 ```
-sudo docker run -d --restart always --hostname my-rabbit --name rabbitmq -p 15672:15672 -v rabbitmq.data:/var/lib/rabbitmq rabbitmq:3-management 
+sudo docker run -d --restart always --hostname my-rabbit --name rabbitmq -p 15672:15672 -p 5672:5672 -v rabbitmq.data:/var/lib/rabbitmq rabbitmq:3-management
 ```
